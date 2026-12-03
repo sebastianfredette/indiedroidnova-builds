@@ -2,18 +2,23 @@ name: Build Armbian Nova
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
     steps:
-      - uses: armbian/build@main
+      - uses: actions/checkout@v4
         with:
-          armbian_token: ${{ secrets.GITHUB_TOKEN }}
-          armbian_board: "indiedroid-nova"
-          armbian_release: "trixie"
-          armbian_target: "build"
-          armbian_ui: "minimal"
-          armbian_kernel_branch: "vendor"
+          repository: armbian/build
+          ref: main
+
+      - name: Build image
+        run: |
+          ./compile.sh build \
+            BOARD=indiedroid-nova BRANCH=vendor RELEASE=trixie \
+            BUILD_DESKTOP=no BUILD_MINIMAL=yes KERNEL_CONFIGURE=no
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-image
+          path: output/images/*

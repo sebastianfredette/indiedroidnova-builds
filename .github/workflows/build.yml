@@ -16,7 +16,8 @@ jobs:
         run: |
           ./compile.sh build \
             BOARD=indiedroid-nova BRANCH=vendor RELEASE=trixie \
-            BUILD_DESKTOP=no BUILD_MINIMAL=yes KERNEL_CONFIGURE=no
+            BUILD_DESKTOP=no BUILD_MINIMAL=yes KERNEL_CONFIGURE=no \
+            SKIP_ARMBIAN_REPO=yes
 
       - uses: actions/upload-artifact@v4
         with:
